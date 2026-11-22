@@ -763,7 +763,9 @@
 
   function gauge(p) {
     var gap = p.t - p.c, closed = gap > 0 ? Math.min(1, (p.m - p.c) / gap) : 1, len = Math.PI * 70;
-    return '<article class="hd-gauge" style="--c:' + p.col + '">' +
+    // completed modeled target (100% of the gap closed) -> openable milestone card
+    var done = gap > 0 && p.m >= p.t;
+    return '<article class="hd-gauge' + (done ? ' hd-gauge--done" role="button" tabindex="0" data-win="' + p.k + '" aria-label="' + esc(p.l) + ': modeled target reached. Open milestone' : '') + '" style="--c:' + p.col + '">' +
       '<p class="hd-gauge__n">' + p.l + '</p><p class="hd-gauge__g">Target gap ' + gap + ' pp</p>' +
       '<svg viewBox="0 0 180 100" aria-hidden="true">' +
         '<path d="M20 90 A70 70 0 0 1 160 90" fill="none" stroke="#EEF0F3" stroke-width="14" stroke-linecap="round"/>' +
@@ -1196,8 +1198,143 @@
     var again = $('#hd-skill'); if (again) again.focus();
   }
 
+  // =========================================================
+  // Target reached milestone (modeled result only, visual demo reward)
+  // Plays when a completed card is opened, once per card per page load;
+  // a refresh plays it again. Never on load or scroll.
+  // =========================================================
+  var PLAYED = {};
+  var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function milestone(card) {
+    var k = card.getAttribute('data-win');
+    if (PLAYED[k] || $('.hd-win', card)) return;
+    var p = null;
+    PILLARS.forEach(function (x) { if (x.k === k) p = x; });
+    if (!p || p.m < p.t) return;
+    PLAYED[k] = 1;
+    var d = p.m - p.c, len = (Math.PI * 70).toFixed(1), rays = '';
+    for (var i = 0; i < 15; i++) {
+      var a = Math.PI + Math.PI * i / 14, c = Math.cos(a), s = Math.sin(a);
+      rays += '<line x1="' + (90 + c * 84).toFixed(1) + '" y1="' + (90 + s * 84).toFixed(1) + '" x2="' + (90 + c * 96).toFixed(1) + '" y2="' + (90 + s * 96).toFixed(1) + '" style="--i:' + i + '"/>';
+    }
+    var msg = 'Congratulations! Your modeled ' + p.l + ' target is reached.';
+    var el = document.createElement('div');
+    el.className = 'hd-win' + (RM ? ' is-static' : '');
+    el.setAttribute('role', 'status');
+    el.innerHTML =
+      '<span class="hd-sr">' + esc(msg) + ' Let’s go, Gherd! Plus one Higherd AI token (demo reward).</span>' +
+      '<div class="hd-win__in" aria-hidden="true">' +
+        '<p class="hd-win__n">' + esc(p.l) + '<em>Modeled</em></p>' +
+        '<p class="hd-win__g">Target gap ' + (p.t - p.c) + ' pp</p>' +
+        '<svg viewBox="-10 -10 200 110"><defs><linearGradient id="hdwg-' + k + '" x1="0" x2="1">' +
+          '<stop offset="0" stop-color="' + p.col + '"/><stop offset=".55" stop-color="#7C3AED"/><stop offset="1" stop-color="#F59E0B"/></linearGradient></defs>' +
+          '<g class="hd-win__rays">' + rays + '</g>' +
+          '<path class="hd-win__bg" d="M20 90 A70 70 0 0 1 160 90" fill="none" stroke-width="14" stroke-linecap="round"/>' +
+          '<path class="hd-win__arc" d="M20 90 A70 70 0 0 1 160 90" fill="none" stroke="' + p.col + '" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 ' + len + '"/>' +
+          '<path class="hd-win__hot" d="M20 90 A70 70 0 0 1 160 90" fill="none" stroke="url(#hdwg-' + k + ')" stroke-width="14" stroke-linecap="round"/>' +
+          '<path class="hd-win__ring" d="M20 90 A70 70 0 0 1 160 90" fill="none" stroke-width="3" stroke-linecap="round"/>' +
+          '<path class="hd-win__trail" d="M20 90 A70 70 0 0 1 160 90" fill="none" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 ' + len + '"/>' +
+          '<circle class="hd-win__ping" cx="160" cy="90" r="9"/>' +
+          '<circle class="hd-win__dot" cx="20" cy="90" r="5.5"/>' +
+        '</svg>' +
+        '<p class="hd-win__v">+<b>0</b> pp</p>' +
+        '<p class="hd-win__t"><span></span><i class="hd-win__caret"></i></p>' +
+        '<p class="hd-win__go">Let’s go, Gherd!</p>' +
+        '<p class="hd-win__tk"><span class="hd-win__ai">' +
+          '<svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z" fill="#fff"/><circle cx="19" cy="4.5" r="1.6" fill="#F59E0B"/></svg>' +
+          '</span>+1 Token</p>' +
+        '<p class="hd-win__fine">Modeled result · not measured achievement · demo reward</p>' +
+      '</div>';
+    card.appendChild(el);
+    var arc = $('.hd-win__arc', el), num = $('.hd-win__v b', el), typ = $('.hd-win__t span', el);
+    var dot = $('.hd-win__dot', el), trail = $('.hd-win__trail', el), L = Number(len);
+    var aiBtn = $('.hd-aibtn', card.closest('section, [id^="hd-"]') || document);
+    // "+1" badge on the header Higherd AI button (visual only, nothing is credited)
+    function earn() {
+      if (!aiBtn) return;
+      var old = $('.hd-aibtn__plus', aiBtn); if (old) old.parentNode.removeChild(old);
+      var b = document.createElement('span');
+      b.className = 'hd-aibtn__plus'; b.setAttribute('aria-hidden', 'true'); b.textContent = '+1';
+      aiBtn.appendChild(b);
+      aiBtn.classList.remove('is-earned'); void aiBtn.offsetWidth; aiBtn.classList.add('is-earned');
+      var long = aiBtn.hasAttribute('data-earn-long');
+      aiBtn.removeAttribute('data-earn-long');
+      if (long) b.classList.add('is-long');
+      setTimeout(function () { aiBtn.classList.remove('is-earned'); if (b.parentNode) b.parentNode.removeChild(b); }, long ? 8000 : 1900);
+    }
+    // the token coin lifts off the card and arcs into the header button
+    function fly() {
+      var src = $('.hd-win__ai', el);
+      if (!aiBtn || !src || !src.animate) { earn(); return; }
+      var a = src.getBoundingClientRect(), b = aiBtn.getBoundingClientRect();
+      if (!a.width || !b.width) { earn(); return; }
+      var coin = src.cloneNode(true);
+      coin.className = 'hd-win__ai hd-win__coin';
+      coin.style.left = a.left + 'px'; coin.style.top = a.top + 'px';
+      document.body.appendChild(coin);
+      src.style.visibility = 'hidden';
+      // if the header button is scrolled out of view, the coin exits toward it at the top edge
+      var dx = b.left + 18 - a.left, dy = Math.max(b.top + b.height / 2, -20) - (a.top + a.height / 2);
+      if (b.bottom < 0) aiBtn.setAttribute('data-earn-long', '');
+      var anim = coin.animate([
+        { transform: 'translate(0,0) scale(1)', opacity: 1 },
+        { transform: 'translate(' + dx * 0.45 + 'px,' + (Math.min(0, dy) - 70) + 'px) scale(1.15)', opacity: 1, offset: 0.45 },
+        { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.45)', opacity: 0.2 }
+      ], { duration: 720, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards' });
+      var landed = false;
+      function land() { if (landed) return; landed = true; if (coin.parentNode) coin.parentNode.removeChild(coin); earn(); }
+      anim.onfinish = land;
+      setTimeout(land, 760); // backup if the browser pauses the animation (background tab)
+    }
+    function finish() { el.classList.add('is-out'); setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 600); }
+    if (RM) {
+      arc.setAttribute('stroke-dasharray', len + ' ' + len); num.textContent = d; typ.textContent = msg;
+      el.classList.add('is-hot', 'is-text', 'is-go', 'is-tk');
+      earn();
+      el.addEventListener('click', finish);
+      setTimeout(finish, 4500);
+      return;
+    }
+    var t0 = performance.now(), ease = function (x) { return 1 - Math.pow(1 - x, 3); };
+    (function sweep(now) {
+      var x = Math.min(1, Math.max(0, (now - t0) / 680)), e = ease(x);
+      arc.setAttribute('stroke-dasharray', (len * e).toFixed(1) + ' ' + len);
+      num.textContent = Math.round(d * e);
+      // light point at the head of the arc with a short glowing trail
+      var th = Math.PI * (1 - e), seg = Math.min(34, L * e);
+      dot.setAttribute('cx', (90 + 70 * Math.cos(th)).toFixed(1));
+      dot.setAttribute('cy', (90 - 70 * Math.sin(th)).toFixed(1));
+      trail.setAttribute('stroke-dasharray', seg.toFixed(1) + ' ' + (L * 2).toFixed(1));
+      trail.setAttribute('stroke-dashoffset', (-(L * e - seg)).toFixed(1));
+      if (x < 1 && el.parentNode) requestAnimationFrame(sweep);
+      else el.classList.add('is-ping');
+    })(t0);
+    setTimeout(function () { el.classList.add('is-hot'); }, 680);
+    setTimeout(function () { el.classList.add('is-burst'); }, 1120);
+    setTimeout(function () {
+      el.classList.add('is-text');
+      var n = 0, tick = setInterval(function () {
+        n++; typ.textContent = msg.slice(0, n);
+        if (n >= msg.length || !el.parentNode) clearInterval(tick);
+      }, 900 / msg.length);
+    }, 1400);
+    setTimeout(function () { el.classList.add('is-go'); }, 2400);
+    setTimeout(function () { el.classList.add('is-tk'); }, 2750);
+    setTimeout(function () { if (el.parentNode) fly(); }, 3150);
+    setTimeout(finish, 4000);
+  }
+
   var host = document.getElementById('journey');
   if (!host) return;
+  host.addEventListener('click', function (e) {
+    var w = e.target.closest && e.target.closest('[data-win]');
+    if (w) milestone(w);
+  });
+  host.addEventListener('keydown', function (e) {
+    var w = (e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('[data-win]');
+    if (w) { e.preventDefault(); milestone(w); }
+  });
   host.addEventListener('pointerdown', touch);
   host.addEventListener('keydown', touch);
   host.addEventListener('click', onClick);
