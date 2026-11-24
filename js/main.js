@@ -61,7 +61,7 @@ if (form) {
   const fields = [...form.querySelectorAll('[required]')];
   const statusEl = form.querySelector('.form__status');
   const submitBtn = form.querySelector('button[type="submit"]');
-  const submitLabel = submitBtn.textContent;
+  let submitLabel = submitBtn.textContent;
   const successEl = form.parentElement.querySelector('.form__success');
 
   // Validate on blur, then live once a field has been flagged
@@ -90,8 +90,9 @@ if (form) {
       return;
     }
 
+    submitLabel = submitBtn.textContent;
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Sending…';
+    submitBtn.textContent = messages.sending || 'Sending…';
 
     // Field names expected by the Power Automate lead flow
     const value = (name) => form.elements[name].value.trim();
@@ -118,7 +119,7 @@ if (form) {
       successEl.hidden = false;
       successEl.focus();
     } catch (error) {
-      statusEl.textContent = 'Something went wrong while sending. Please try again.';
+      statusEl.textContent = messages.failed || 'Something went wrong while sending. Please try again.';
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = submitLabel;
