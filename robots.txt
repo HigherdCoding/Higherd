@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hi-gherd.com/sitemap.xml
