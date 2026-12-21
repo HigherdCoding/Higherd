@@ -30,7 +30,8 @@ COMMON = {
         {'label': 'Specialist placement – job-export.com', 'href': 'https://www.job-export.com/en/', 'live': False},
     ],
 }
-CALL = {'label': 'Talk to us about your project', 'href': '/site/en/contact/'}
+DEMO = {'label': 'Book a demo', 'href': '/site/en/demo/'}
+HDE = 'https://www.higherd.de/en/'  # the project pages live on higherd.de
 BENEFIT = {'label': 'Calculate the benefit', 'href': '/site/en/business-impact/'}
 SOLUTIONS = {'label': 'All solutions', 'href': '/site/en/solutions/'}
 
@@ -40,32 +41,32 @@ PAGES = {
         SOLUTIONS,
         {'label': 'Our work', 'href': '/site/en/our-work/'},
         BENEFIT,
-        CALL,
+        DEMO,
     ]),
     'wi-demo-2026': (True, 'Want this candidate comparison for your own roles? I’ll show you how.', [
         {'label': 'Workforce Intelligence', 'href': '/site/en/solution-category/hwi/'},
         {'label': 'Talent Matching Platform', 'href': '/site/en/solution/talent-matching-platform/'},
-        BENEFIT, CALL,
+        BENEFIT, DEMO,
     ]),
     'wi-demo-2026-UC07': (True, 'Want approvals and hiring this connected on your project? I’ll show you how.', [
         {'label': 'Workforce Intelligence', 'href': '/site/en/solution-category/hwi/'},
         {'label': 'Engineering recruiting', 'href': '/site/en/solution/engineering-recruiting-and-headhunting/'},
-        BENEFIT, CALL,
+        BENEFIT, DEMO,
     ]),
     'wi-demo-2026-UC09': (True, 'Delivery falling behind? See how to staff it – I’ll show you the way.', [
         {'label': 'Workforce Management', 'href': '/site/en/solution-category/hwm/'},
-        {'label': 'Digital teams as a service', 'href': '/site/en/solution/digital-teams-as-a-service/'},
-        BENEFIT, CALL,
+        {'label': 'Digital teams as a service', 'href': HDE + 'solution/digital-teams-as-a-service/'},
+        BENEFIT, DEMO,
     ]),
     'pi-demo-2026-UC01': (True, 'Want every review this connected on your project? I’ll show you how.', [
-        {'label': 'Project Management', 'href': '/site/en/solution-category/hpm/'},
-        {'label': 'BIM & plan management', 'href': '/site/en/solution/bim-plan-management/'},
-        BENEFIT, CALL,
+        {'label': 'Project Management', 'href': HDE + 'solution-category/hpm/'},
+        {'label': 'BIM & plan management', 'href': HDE + 'solution/bim-plan-management/'},
+        {'label': 'Talk to us about your project', 'href': HDE + 'contact/'},
     ]),
     'pi-demo-2026-UC05': (True, 'Same plans for several clients? I’ll show you how to stop starting again.', [
-        {'label': 'Workflow automation', 'href': '/site/en/solution/workflow-automation/'},
-        {'label': 'Project Intelligence', 'href': '/site/en/solution-category/hpi/'},
-        BENEFIT, CALL,
+        {'label': 'Workflow automation', 'href': HDE + 'solution/workflow-automation/'},
+        {'label': 'Project Intelligence', 'href': HDE + 'solution-category/hpi/'},
+        {'label': 'Talk to us about your project', 'href': HDE + 'contact/'},
     ]),
 }
 

@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Higherd – Unlocking the power of teams</title>
-  <meta name="description" content="Higherd brings enterprise-grade project management, real-time project intelligence and workforce planning to complex construction projects.">
+  <meta name="description" content="Higherd brings workforce planning, talent matching and workforce intelligence to complex construction projects.">
   <meta name="theme-color" content="#1A0533">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Higherd">
   <meta property="og:title" content="Higherd – Unlocking the power of teams">
-  <meta property="og:description" content="Enterprise-grade project management, real-time project intelligence and workforce planning for complex projects.">
+  <meta property="og:description" content="Workforce planning, talent matching and workforce intelligence for complex projects.">
   <meta property="og:image" content="https://hi-gherd.com/assets/img/hero-poster.jpg">
   <meta property="og:url" content="https://hi-gherd.com/">
   <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css?v=9">
+  <link rel="stylesheet" href="/assets/menu/menu.css?v=1">
   <script src="js/main.js?v=10" defer></script>
+  <script src="/assets/menu/menu.js?v=1" defer></script>
 <!-- dropi:css:start --><link rel="stylesheet" href="/assets/dropi/dropi.css?v=1796816998"><!-- dropi:css:end -->
 </head>
 <body>
@@ -87,9 +89,24 @@
       </div>
 
       <header class="hero__bar">
-        <a class="logo" href="./" aria-label="Higherd home">
-          <img src="assets/img/logo-white.svg?v=8" alt="Higherd" width="143" height="46">
-        </a>
+        <details class="hg-menu">
+          <summary class="logo" aria-label="Higherd menu">
+            <img src="assets/img/logo-white.svg?v=8" alt="" width="143" height="46">
+            <svg class="hg-menu__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="hg-menu__panel">
+            <ul class="hg-menu__list">
+              <li><a class="hg-menu__item" href="/site/en/"><b>Workforce software</b><small>hi-gherd.com</small></a></li>
+              <li><a class="hg-menu__item" href="https://www.higherd.de/en/"><b>Projects</b><small>higherd.de</small></a></li>
+              <!-- link once job-export.com is online -->
+              <li><span class="hg-menu__item hg-menu__item--soon"><b>People and jobs</b><small>job-export.com · opens soon</small></span></li>
+            </ul>
+            <div class="hg-menu__acts">
+              <a href="/site/en/login/">Log in</a>
+              <a class="hg-menu__demo" href="/site/en/demo/">Book a demo</a>
+            </div>
+          </div>
+        </details>
       </header>
 
       <nav class="hero__actions" aria-label="Social media and contact">
@@ -122,7 +139,7 @@
     <section class="intro" id="intro" aria-labelledby="intro-title">
       <div class="intro__inner">
         <h1 id="intro-title" class="intro__title">Higherd unlocks the power of&nbsp;teams.</h1>
-        <p class="intro__subline">Enterprise-grade project management, real-time project intelligence and workforce planning for complex projects.</p>
+        <p class="intro__subline">Workforce planning, talent matching and workforce intelligence for complex projects.</p>
       </div>
     </section>
 
@@ -135,9 +152,9 @@
 
           <h3 class="contact__label">Features</h3>
           <ul class="features">
-            <li><svg aria-hidden="true" focusable="false"><use href="#icon-lock"/></svg>Enterprise-grade project management</li>
-            <li><svg aria-hidden="true" focusable="false"><use href="#icon-chart"/></svg>Real-time project intelligence</li>
-            <li><svg aria-hidden="true" focusable="false"><use href="#icon-users"/></svg>Workforce planning and talent matching</li>
+            <li><svg aria-hidden="true" focusable="false"><use href="#icon-users"/></svg>Workforce planning</li>
+            <li><svg aria-hidden="true" focusable="false"><use href="#icon-check"/></svg>Talent matching with evidence for each role</li>
+            <li><svg aria-hidden="true" focusable="false"><use href="#icon-chart"/></svg>Workforce intelligence across six company goals</li>
             <li><svg aria-hidden="true" focusable="false"><use href="#icon-plug"/></svg>Integrations with the tools your teams already use</li>
           </ul>
 
@@ -208,8 +225,6 @@
               <label for="field-interest">What is your interest? <span class="req" aria-hidden="true">*</span></label>
               <select id="field-interest" name="requestType" required>
                 <option value="">Select</option>
-                <option>Project Management</option>
-                <option>Project Intelligence</option>
                 <option>Workforce Management</option>
                 <option>Workforce Intelligence</option>
                 <option>Not sure yet</option>
@@ -255,55 +270,55 @@
           <div class="footer__group">
             <h2 class="footer__heading">Decision Intelligence</h2>
             <ul class="footer__links">
-              <li><a href="#">Project Controls</a></li><!-- TODO: add URL -->
-              <li><a href="#">Decision Workflows</a></li><!-- TODO: add URL -->
+              <li><a href="https://www.higherd.de/en/higherd-way/project-controls/">Project Controls</a></li>
+              <li><a href="https://www.higherd.de/en/higherd-way/decision-workflow/">Decision Workflows</a></li>
             </ul>
           </div>
           <div class="footer__group">
             <h2 class="footer__heading">System Intelligence</h2>
             <ul class="footer__links">
-              <li><a href="#">Workflow Automation</a></li><!-- TODO: add URL -->
-              <li><a href="#">System Integration</a></li><!-- TODO: add URL -->
+              <li><a href="https://www.higherd.de/en/solution/workflow-automation/">Workflow Automation</a></li>
+              <li><a href="https://www.higherd.de/en/solution/connected-project-systems/">System Integration</a></li>
             </ul>
           </div>
           <div class="footer__group">
             <h2 class="footer__heading">People, Culture &amp; Skills</h2>
             <ul class="footer__links">
-              <li><a href="#">Engineering Recruiting</a></li><!-- TODO: add URL -->
-              <li><a href="#">Talent Matching</a></li><!-- TODO: add URL -->
+              <li><a href="/site/en/solution/engineering-recruiting-and-headhunting/">Engineering Recruiting</a></li>
+              <li><a href="/site/en/solution/talent-matching-platform/">Talent Matching</a></li>
             </ul>
           </div>
 
           <div class="footer__group">
             <h2 class="footer__heading">Integrated Solutions</h2>
             <ul class="footer__links">
-              <li><a href="#">Digital Construction Management</a></li><!-- TODO: add URL -->
-              <li><a href="#">Digital Teams as a Service</a></li><!-- TODO: add URL -->
+              <li><a href="https://www.higherd.de/en/solution/digital-construction-management/">Digital Construction Management</a></li>
+              <li><a href="https://www.higherd.de/en/solution/digital-teams-as-a-service/">Digital Teams as a Service</a></li>
             </ul>
           </div>
           <div class="footer__group">
             <h2 class="footer__heading">Project Management</h2>
             <ul class="footer__links">
-              <li><a href="#">Signature and Plan Process Management</a></li><!-- TODO: add URL -->
+              <li><a href="https://www.higherd.de/en/our-work/signature-and-plan-process-management/">Signature and Plan Process Management</a></li>
             </ul>
           </div>
           <div class="footer__group">
             <h2 class="footer__heading">Project Intelligence</h2>
             <ul class="footer__links">
-              <li><a href="#">AI Use in Complex Projects</a></li><!-- TODO: add URL -->
+              <li><a href="/site/en/our-work/ai-use-in-complex-projects/">AI Use in Complex Projects</a></li>
             </ul>
           </div>
 
           <div class="footer__group">
             <h2 class="footer__heading">Workforce Management</h2>
             <ul class="footer__links">
-              <li><a href="#">Strategic Personal Planning</a></li><!-- TODO: add URL -->
+              <li><a href="/site/en/our-work/strategic-personal-planning/">Strategic Personal Planning</a></li>
             </ul>
           </div>
           <div class="footer__group">
             <h2 class="footer__heading">Workforce Intelligence</h2>
             <ul class="footer__links">
-              <li><a href="#">Matching Key Components</a></li><!-- TODO: add URL -->
+              <li><a href="/site/en/our-work/matching-key-components/">Matching Key Components</a></li>
             </ul>
           </div>
           <div class="footer__group">
@@ -344,6 +359,6 @@
     </div>
   </footer>
 
-<!-- dropi:start --><div class="dropi" data-dropi data-page="home" hidden><div class="dropi__panel" id="dropi-panel" role="dialog" aria-labelledby="dropi-title" hidden><button class="dropi__x" type="button" data-dropi-close aria-label="Close">×</button><div class="dropi__head"><img src="/assets/dropi/dropi.webp" alt="" width="38" height="48"><p class="dropi__title" id="dropi-title">Hi, I&#x27;m Dropi.</p></div><p class="dropi__text">Looking for something specific? I’ll take you straight there.</p><ul class="dropi__routes"><li><a href="/site/en/solutions/" data-dropi-route="/site/en/solutions/">All solutions</a></li><li><a href="/site/en/our-work/" data-dropi-route="/site/en/our-work/">Our work</a></li><li><a href="/site/en/business-impact/" data-dropi-route="/site/en/business-impact/">Calculate the benefit</a></li><li><a href="/site/en/contact/" data-dropi-route="/site/en/contact/">Talk to us about your project</a></li></ul></div><div class="dropi__bubble" role="status" hidden><button class="dropi__tip" type="button" data-dropi-open>Looking for something specific? I’ll take you straight there.<strong>Show me the way →</strong></button><button class="dropi__x" type="button" data-dropi-quiet aria-label="Hide tip">×</button></div><button class="dropi__btn" type="button" aria-controls="dropi-panel" aria-expanded="false" aria-label="Open Dropi – guide"><img src="/assets/dropi/dropi.webp" alt="" width="64" height="81"></button></div><script src="/assets/dropi/dropi.js?v=1796816998" defer></script><!-- dropi:end -->
+<!-- dropi:start --><div class="dropi" data-dropi data-page="home" hidden><div class="dropi__panel" id="dropi-panel" role="dialog" aria-labelledby="dropi-title" hidden><button class="dropi__x" type="button" data-dropi-close aria-label="Close">×</button><div class="dropi__head"><img src="/assets/dropi/dropi.webp" alt="" width="38" height="48"><p class="dropi__title" id="dropi-title">Hi, I&#x27;m Dropi.</p></div><p class="dropi__text">Looking for something specific? I’ll take you straight there.</p><ul class="dropi__routes"><li><a href="/site/en/solutions/" data-dropi-route="/site/en/solutions/">All solutions</a></li><li><a href="/site/en/our-work/" data-dropi-route="/site/en/our-work/">Our work</a></li><li><a href="/site/en/business-impact/" data-dropi-route="/site/en/business-impact/">Calculate the benefit</a></li><li><a href="/site/en/demo/" data-dropi-route="/site/en/demo/">Book a demo</a></li></ul></div><div class="dropi__bubble" role="status" hidden><button class="dropi__tip" type="button" data-dropi-open>Looking for something specific? I’ll take you straight there.<strong>Show me the way →</strong></button><button class="dropi__x" type="button" data-dropi-quiet aria-label="Hide tip">×</button></div><button class="dropi__btn" type="button" aria-controls="dropi-panel" aria-expanded="false" aria-label="Open Dropi – guide"><img src="/assets/dropi/dropi.webp" alt="" width="64" height="81"></button></div><script src="/assets/dropi/dropi.js?v=1796816998" defer></script><!-- dropi:end -->
 </body>
 </html>
