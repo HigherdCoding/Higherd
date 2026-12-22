@@ -9,7 +9,7 @@ On a use case page it does one job: someone who came for this case should find t
 only the fallback, and only once they are live.
 
 The use cases are not in any menu; they are found through search, so they are indexable and listed
-in sitemap.xml. The company pages under /site/ stay noindex (their canonical is www.higherd.de).
+in sitemap.xml. The company pages under /de/ stay noindex (their canonical is www.higherd.de).
 The block between the dropi markers is rewritten on every run, so the script can run again safely.
 """
 import html
@@ -30,31 +30,31 @@ COMMON = {
         {'label': 'Specialist placement – job-export.com', 'href': 'https://www.job-export.com/en/', 'live': False},
     ],
 }
-DEMO = {'label': 'Book a demo', 'href': '/site/en/demo/'}
+DEMO = {'label': 'Book a demo', 'href': '/demo/'}
 HDE = 'https://www.higherd.de/en/'  # the project pages live on higherd.de
-BENEFIT = {'label': 'Calculate the benefit', 'href': '/site/en/business-impact/'}
-SOLUTIONS = {'label': 'All solutions', 'href': '/site/en/solutions/'}
+BENEFIT = {'label': 'Calculate the benefit', 'href': '/business-impact/'}
+SOLUTIONS = {'label': 'All solutions', 'href': '/solutions/'}
 
 PAGES = {
     # page: (indexable use case?, tip, routes)
     '': (True, 'Looking for something specific? I’ll take you straight there.', [
         SOLUTIONS,
-        {'label': 'Our work', 'href': '/site/en/our-work/'},
+        {'label': 'Our work', 'href': '/our-work/'},
         BENEFIT,
         DEMO,
     ]),
     'wi-demo-2026': (True, 'Want this candidate comparison for your own roles? I’ll show you how.', [
-        {'label': 'Workforce Intelligence', 'href': '/site/en/solution-category/hwi/'},
-        {'label': 'Talent Matching Platform', 'href': '/site/en/solution/talent-matching-platform/'},
+        {'label': 'Workforce Intelligence', 'href': '/solution-category/hwi/'},
+        {'label': 'Talent Matching Platform', 'href': '/solution/talent-matching-platform/'},
         BENEFIT, DEMO,
     ]),
     'wi-demo-2026-UC07': (True, 'Want approvals and hiring this connected on your project? I’ll show you how.', [
-        {'label': 'Workforce Intelligence', 'href': '/site/en/solution-category/hwi/'},
-        {'label': 'Engineering recruiting', 'href': '/site/en/solution/engineering-recruiting-and-headhunting/'},
+        {'label': 'Workforce Intelligence', 'href': '/solution-category/hwi/'},
+        {'label': 'Engineering recruiting', 'href': '/solution/engineering-recruiting-and-headhunting/'},
         BENEFIT, DEMO,
     ]),
     'wi-demo-2026-UC09': (True, 'Delivery falling behind? See how to staff it – I’ll show you the way.', [
-        {'label': 'Workforce Management', 'href': '/site/en/solution-category/hwm/'},
+        {'label': 'Workforce Management', 'href': '/solution-category/hwm/'},
         {'label': 'Digital teams as a service', 'href': HDE + 'solution/digital-teams-as-a-service/'},
         BENEFIT, DEMO,
     ]),
