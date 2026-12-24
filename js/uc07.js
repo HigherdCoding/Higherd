@@ -16,7 +16,7 @@
     talk: 'Kontakt', eyebrow: 'Personalplanung · Bahnelektrifizierung',
     h1: '148 Menschen im Projekt. Warum haken Ingenieure bei Freigaben nach?',
     lead: 'Sie sind Gerda Maybach, Projektleiterin. Fehlt eine Vertretung, bleiben Freigaben und offene Aufgaben liegen. Mit Higherd AI formulieren Sie zwei Stellen und entscheiden auf dem Dashboard über beide Einstellungen.',
-    viewDemo: 'Demo ansehen', credits: 'Bildnachweise · Bahnfotografien und Stadtkarte', earth: 'Stadt in Google Earth erkunden ↗', official: 'Offizielle Projektseite ↗',
+    viewDemo: 'Direkt zur Demo', credits: 'Bildnachweise · Bahnfotografien und Stadtkarte', earth: 'Stadt in Google Earth erkunden ↗', official: 'Offizielle Projektseite ↗',
     goalT: 'Das Projektziel', goalP: 'Im Workshop beziffert das Team die Kapazitätslücke auf 15 Vollzeitäquivalente. Gerda beginnt mit zwei Aufgaben. Wer übernimmt eine Freigabe bei Abwesenheit, und wer verfolgt Beschlüsse nach einer Besprechung?',
     st1: 'Erfasste Personen', st2: 'Kapazitätslücke', st3: 'Benötigte Rollen',
     reqT: 'Stellenanforderungen definieren', reqP: 'Sie können jede Skill-Karte umdrehen. Auf der Rückseite steht die Interviewfrage, die Higherd AI dafür entworfen hat.',

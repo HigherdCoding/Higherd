@@ -145,7 +145,9 @@
   };
 
   // ---------- state ----------
-  var S = { f: 1, sel: ['eff', 'agl'], sort: { H: 'overall', R: 'overall' }, q: '', approved: '' };
+  // order of the screens: the assignment comes first
+  var SEQ = [3, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16];
+  var S = { f: 3, sel: ['eff', 'agl'], sort: { H: 'overall', R: 'overall' }, q: '', approved: '' };
   var playing = null;
 
   // ---------- helpers ----------
@@ -563,7 +565,7 @@
     var cap = CAP[f];
     $('#g9-cap-title').textContent = cap[0];
     $('#g9-cap-line').textContent = cap[1];
-    $('#g9-frameno').textContent = 'Screen ' + pad(f) + ' of 16 · ' + (r === 'H' ? 'Hiring route' : r === 'R' ? 'Internal route' : 'Shared journey');
+    $('#g9-frameno').textContent = 'Screen ' + pad(SEQ.indexOf(f) + 1) + ' of 16 · ' + (r === 'H' ? 'Hiring route' : r === 'R' ? 'Internal route' : 'Shared journey');
     var t = tabOf(f);
     document.querySelectorAll('[data-g9-tabs] [role="tab"]').forEach(function (tab) {
       var on = Number(tab.getAttribute('data-tab')) === t;
@@ -572,7 +574,7 @@
       if (on) $('#g9-panel').setAttribute('aria-labelledby', tab.id);
     });
     var prev = $('[data-g9-step="-1"]'), next = $('[data-g9-step="1"]'), end = $('[data-g9-end]');
-    prev.disabled = f === 1;
+    prev.disabled = f === SEQ[0];
     next.hidden = f === 16;
     end.hidden = f !== 16;
 
@@ -609,7 +611,7 @@
   }
   function play(from) {
     if (playing) clearInterval(playing);
-    var seq = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+    var seq = [3, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11];
     var i = from ? seq.indexOf(from) : 0;
     if (i < 0) i = 0;
     S.approved = '';
@@ -648,7 +650,7 @@
     var b = e.target.closest('button, [data-go]');
     if (!b || b.disabled) return;
     var act = b.getAttribute('data-act');
-    if (act === 'play') { if (playing) stopPlay(); else play(1); return; }
+    if (act === 'play') { if (playing) stopPlay(); else play(); return; }
     if (playing) stopPlay();
 
     if (b.hasAttribute('data-go')) { go(Number(b.getAttribute('data-go')), false, true); return; }
@@ -693,7 +695,7 @@
       return;
     }
     if (act === 'reset') {
-      S = { f: 1, sel: ['eff', 'agl'], sort: { H: 'overall', R: 'overall' }, q: '', approved: '' };
+      S = { f: 3, sel: ['eff', 'agl'], sort: { H: 'overall', R: 'overall' }, q: '', approved: '' };
       render();
       toast('Demo restarted. No decision has been sent.');
       return;
@@ -718,7 +720,7 @@
   });
 
   // tabs (arrow keys, Home/End) — each tab opens the first screen of its group
-  var FIRST = { 1: 1, 2: 4, 3: 6, 4: 7, 5: 12 };
+  var FIRST = { 1: 3, 2: 4, 3: 6, 4: 7, 5: 12 };
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-g9-tabs] [role="tab"]'));
   tabs.forEach(function (tab, i) {
     tab.addEventListener('click', function () {
@@ -746,7 +748,7 @@
   document.querySelectorAll('[data-g9-step]').forEach(function (b) {
     b.addEventListener('click', function () {
       stopPlay();
-      go(S.f + Number(b.getAttribute('data-g9-step')), true);
+      go(SEQ[SEQ.indexOf(S.f) + Number(b.getAttribute('data-g9-step'))] || S.f, true);
     });
   });
 
@@ -755,7 +757,7 @@
     a.addEventListener('click', function (e) {
       e.preventDefault();
       var f = Number(a.getAttribute('data-goto-frame'));
-      if (a.hasAttribute('data-watch')) play(1);
+      if (a.hasAttribute('data-watch')) play();
       else { stopPlay(); go(f, true); }
       scrollToApp();
     });

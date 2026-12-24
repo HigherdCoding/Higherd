@@ -37,8 +37,10 @@
   <script src="/js/main.js?v=10" defer></script>
   <link rel="stylesheet" href="/css/uc06-demo.css?v=10">
   <link rel="stylesheet" href="/css/uc09.css?v=2">
-  <script src="/js/uc09-demo.js?v=2" defer></script>
+  <script src="/js/uc09-demo.js?v=3" defer></script>
 <!-- dropi:css:start --><link rel="stylesheet" href="/assets/dropi/dropi.css?v=1796816998"><!-- dropi:css:end -->
+<link rel="stylesheet" href="/css/demo-page.css?v=1">
+<script>if(/[?&]demo=1\b/.test(location.search))document.documentElement.classList.add("demo-only")</script>
 </head>
 <body class="uc">
 
@@ -121,7 +123,7 @@
       <p class="uc-hero__tag">Workforce Intelligence · Use case 09</p>
 
       <div class="g9-gallery" data-gallery>
-        <figure class="g9-gallery__main">
+        <figure class="g9-gallery__main" data-hero-video="/assets/site/video/uc09-demo.mp4" data-poster="/assets/site/video/uc09-frame.webp">
           <img id="g9-main" src="/assets/img/uc09/gallery-01-canopy-bim.webp" alt="Gateway Gardens station canopy under construction, shown as an illustrative BIM montage." width="1150" height="647" fetchpriority="high" decoding="async">
         </figure>
         <ul class="g9-gallery__thumbs" aria-label="Project pictures">
@@ -148,10 +150,7 @@
         <p class="g9-gallery__cap" id="g9-cap" aria-live="polite">Gateway Gardens · Canopy · Illustrative BIM montage</p>
       </div>
 
-      <div class="g9-hero__acts">
-        <a class="uc-btn g9-btn-solid" href="#journey" data-goto-frame="3">View assignment</a>
-        <a class="uc-btn g9-btn-line" href="#journey" data-goto-frame="1" data-watch>Watch demo</a>
-      </div>
+      <div class="dm-acts"><a class="uc-btn dm-go" href="/wi-demo-2026-UC09/?demo=1" target="_blank" rel="noopener">Go directly to demo</a></div>
     </section>
 
     <!-- ============ DELIVERY GOAL ============ -->
@@ -195,7 +194,7 @@
         <div>
           <h2 id="role-title" class="uc-title">The role: Department Leader</h2>
           <p class="uc-copy">Gherd Mann leads Structural Engineering. He asks Higherd AI to check skills, hours and responsibilities for Gateway Gardens, then model two ways forward. He reviews the tradeoffs and sends one decision to the next approver.<a class="uc-footnote" href="#scenario-note" aria-label="Note: illustrative scenario, not a real case">*</a></p>
-          <a class="uc-btn uc-btn--demo" href="#journey" data-goto-frame="3"><span class="uc-btn--demo__play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg></span>View assignment<svg class="uc-btn--demo__arrow" aria-hidden="true" focusable="false"><use href="#icon-arrow-right"/></svg></a>
+          <a class="uc-btn dm-go" href="/wi-demo-2026-UC09/?demo=1" target="_blank" rel="noopener">Go directly to demo</a>
         </div>
         <a class="uc-shot uc-shot--fit" href="#journey" data-goto-frame="4" aria-label="Open the Higherd AI instructions in the demo">
           <img src="/assets/img/uc09/frame-04-instructions.webp" alt="Gherd Mann instructs Higherd AI to check the organisation before adding headcount and to model exactly two options." width="1150" height="800" loading="lazy" decoding="async">
@@ -502,5 +501,6 @@
   </footer>
 
 <!-- dropi:start --><div class="dropi" data-dropi data-page="wi-demo-2026-UC09" hidden><div class="dropi__panel" id="dropi-panel" role="dialog" aria-labelledby="dropi-title" hidden><button class="dropi__x" type="button" data-dropi-close aria-label="Close">×</button><div class="dropi__head"><img src="/assets/dropi/dropi.webp" alt="" width="38" height="48"><p class="dropi__title" id="dropi-title">Hi, I&#x27;m Dropi.</p></div><p class="dropi__text">Delivery falling behind? See how to staff it – I’ll show you the way.</p><ul class="dropi__routes"><li><a href="/solution-category/hwm/" data-dropi-route="/solution-category/hwm/">Workforce Management</a></li><li><a href="https://www.higherd.de/en/solution/digital-teams-as-a-service/" data-dropi-route="https://www.higherd.de/en/solution/digital-teams-as-a-service/">Digital teams as a service</a></li><li><a href="/business-impact/" data-dropi-route="/business-impact/">Calculate the benefit</a></li><li><a href="/demo/" data-dropi-route="/demo/">Book a demo</a></li></ul></div><div class="dropi__bubble" role="status" hidden><button class="dropi__tip" type="button" data-dropi-open>Delivery falling behind? See how to staff it – I’ll show you the way.<strong>Show me the way →</strong></button><button class="dropi__x" type="button" data-dropi-quiet aria-label="Hide tip">×</button></div><button class="dropi__btn" type="button" aria-controls="dropi-panel" aria-expanded="false" aria-label="Open Dropi – guide"><img src="/assets/dropi/dropi.webp" alt="" width="64" height="81"></button></div><script src="/assets/dropi/dropi.js?v=1796816998" defer></script><!-- dropi:end -->
+<script src="/js/demo-page.js?v=1" defer></script>
 </body>
 </html>
